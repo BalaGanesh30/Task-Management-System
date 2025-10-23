@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2020", // Output modern JS
+    "module": "commonjs", // Jest runs in Node.js
+    "strict": true, // Enable all strict checks
+    "esModuleInterop": true, // Allow default imports
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true, // Speed up compilation
+    "outDir": "./", // Output folder for compiled files
+    // "rootDir": "./src",
+    "types": ["node", "jest"] // Include Jest & Node types
+  },
+  "include": ["src/**/*.ts", "*.ts", "tests/**/*.ts", "index.ts"], // Your code & test files
+  "exclude": ["node_modules", "dist"] // Ignore build output & deps
+}
+
+//if error means referes
+// {
+//   "compilerOptions": {
+//     "module": "ESNext",
+//     "moduleResolution": "Node"
+//   }
+// }
