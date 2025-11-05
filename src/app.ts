@@ -43,10 +43,18 @@ if (process.env.NODE_ENV === "development") {
 // ===== 6. STATIC FILES =====
 app.use(express.static(path.join(__dirname, "../public")));
 
-// ===== 7. HEALTH CHECK =====
+// ===== 7. HEALTH CHECK AND SERVER =====
+
+app.get("/", (req, res) => {
+  res.status(200).json({
+    status: "success",
+    message: "Welcome to the Todo API!",
+  });
+});
+
 app.get("/health", async (req, res) => {
   try {
-    await redisClient.client.ping();
+    await redisClient.ping();
     res.json({
       status: "OK",
       redis: "connected",
